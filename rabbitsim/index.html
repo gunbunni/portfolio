@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Rabbit Care Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #efefef;
+            color: #333;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav a.home { color: #ff6b8a; }
+        nav a.feeding { color: #ff9966; }
+        nav a.handling { color: #ffcc66; }
+        nav a.bedding { color: #ff8855; }
+
+        section {
+            min-height: 100vh;
+            padding: 6rem 2rem 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        h1 {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #e342a8, #ff7e3d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-family: 'Bubblegum Sans', cursive;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .logo-placeholder {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+            background: #f5f5f5;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #f5f5f5;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            background: #fff;
+        }
+
+        .description {
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        #home { background: linear-gradient(180deg, #fff5f7 0%, #ffffff 100%); }
+        #feeding { background: linear-gradient(180deg, #ffffff 0%, #fff5f0 100%); }
+        #handling { background: linear-gradient(180deg, #fff5f0 0%, #fffef5 100%); }
+        #bedding { background: linear-gradient(180deg, #fffef5 0%, #fff5f2 100%); }
+
+        #feeding h2 { color: #ff9966; }
+        #handling h2 { color: #ffcc66; }
+        #bedding h2 { color: #ff8855; }
+
+        #feeding h3 { color: #ff9966; }
+        #handling h3 { color: #ffcc66; }
+        #bedding h3 { color: #ff8855; }
+
+        p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+            color: #555;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .tip-box {
+            border-left: 5px solid;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+
+        #feeding .tip-box {
+            background: rgba(255, 153, 102, 0.1);
+            border-color: #ff9966;
+        }
+
+        #handling .tip-box {
+            background: rgba(255, 204, 102, 0.1);
+            border-color: #ffcc66;
+        }
+
+        #bedding .tip-box {
+            background: rgba(255, 136, 85, 0.1);
+            border-color: #ff8855;
+        }
+
+        .tip-box strong {
+            font-size: 1.2rem;
+        }
+
+        #feeding .tip-box strong { color: #ff9966; }
+        #handling .tip-box strong { color: #ffcc66; }
+        #bedding .tip-box strong { color: #ff8855; }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 2rem; }
+            
+            nav ul {
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+            
+            nav a { font-size: 0.95rem; }
+            
+            .logo-container img {
+                width: 280px;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#home" class="home">Home</a></li>
+            <li><a href="#feeding" class="feeding">Feeding & Watering</a></li>
+            <li><a href="#handling" class="handling">Handling</a></li>
+            <li><a href="#bedding" class="bedding">Bedding</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="container">
+            <h1>VR Rabbit Care Simulator</h1>
+            
+            <div class="logo-container">
+                <img src="images/bnuy.png" alt="Logo" style="width: 400px; height: 400px; object-fit: contain;">
+            </div>
+
+            <div class="video-wrapper">
+                <div class="video-placeholder">
+                    
+                    <p>demo reeelll</p>
+                </div>
+            </div>
+
+            <p class="description">
+                Hello!! I'm Joy. I created this VR experience to help teach the basics of rabbit care.
+It’s still in a demo stage, but I have plenty of ideas I’m excited to add as I continue learning the Unity Engine!
+
+Below is a short informational guide that covers everything you need to know about caring for rabbits. 
+I started this project with the hope that it could be helpful for new rabbit owners or anyone thinking about welcoming a rabbit into their home.
+            </p>
+        </div>
+    </section>
+
+    <section id="feeding">
+        <div class="container">
+            <h2>Feeding & Watering Your Rabbit</h2>
+
+            <p>Proper nutrition is essential for keeping your rabbit healthy and happy. Rabbits have sensitive digestive systems, so it's important to understand what they should eat and how much water they need.</p>
+
+            <h3>Daily Diet Essentials</h3>
+            <p>A healthy rabbit diet consists of three main components:</p>
+            <ul>
+                <li><strong>Hay (80% of diet):</strong> Unlimited timothy hay, orchard grass, or other grass hays should be available at all times. Hay is crucial for dental health and digestion.</li>
+                <li><strong>Fresh Vegetables (15% of diet):</strong> Offer 1-2 cups of fresh leafy greens per day. Great options include romaine lettuce, cilantro, parsley, and dandelion greens.</li>
+                <li><strong>Pellets (5% of diet):</strong> Provide 1/4 cup of high-quality timothy-based pellets per 5 lbs of body weight daily.</li>
+            </ul>
+
+            <h3>Safe Vegetables & Treats</h3>
+            <p>Rabbits love variety! Rotate these safe vegetables:</p>
+            <ul>
+                <li>Leafy greens: Romaine lettuce, arugula, basil, cilantro, parsley</li>
+                <li>Vegetables: Carrot tops, bell peppers, cucumber, zucchini</li>
+                <li>Occasional treats: Small pieces of carrot, apple, or banana (1-2 times per week)</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>Foods to Avoid:</strong>
+                <p>Never feed your rabbit: iceberg lettuce, potatoes, onions, garlic, chocolate, or any processed human foods. These can be toxic or cause serious digestive issues.</p>
+            </div>
+
+            <h3>Water Requirements</h3>
+            <p>Fresh, clean water must be available 24/7. Rabbits drink a surprising amount of water relative to their size:</p>
+            <ul>
+                <li>Provide water in a heavy ceramic bowl or water bottle</li>
+                <li>Change water daily, even if it looks clean</li>
+                <li>Clean water containers thoroughly at least twice a week</li>
+                <li>Rabbits may drink more in warm weather or if eating primarily hay</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>Pro Tip:</strong>
+                <p>Introduce new vegetables slowly, one at a time, to monitor for any digestive upset. Start with small amounts and gradually increase over a week.</p>
+            </div>
+
+            <h3>Feeding Schedule</h3>
+            <p>Establish a consistent routine:</p>
+            <ul>
+                <li><strong>Morning:</strong> Refill hay, provide fresh water</li>
+                <li><strong>Evening:</strong> Serve fresh vegetables and daily pellet portion</li>
+                <li><strong>Throughout the day:</strong> Check that hay and water are always available</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="handling">
+        <div class="container">
+            <h2>Handling Your Rabbit</h2>
+
+            <p>Rabbits are prey animals and can be nervous about being picked up. Learning proper handling techniques is essential for building trust and keeping your bunny safe and comfortable.</p>
+
+            <h3>Understanding Rabbit Body Language</h3>
+            <p>Before handling, learn to read your rabbit's mood:</p>
+            <ul>
+                <li><strong>Relaxed:</strong> Lying down, stretched out, grooming themselves</li>
+                <li><strong>Happy:</strong> Binkying (jumping and twisting), hopping around excitedly</li>
+                <li><strong>Scared:</strong> Thumping hind legs, running away, hiding</li>
+                <li><strong>Annoyed:</strong> Grunting, boxing with front paws, turning their back to you</li>
+                <li><strong>Content:</strong> Sitting calmly, may grind teeth softly (purring)</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>Important:</strong>
+                <p>Never pick up a rabbit by their ears or scruff. This is painful and can cause serious injury. Always support their entire body.</p>
+            </div>
+
+            <h3>Proper Picking Up Technique</h3>
+            <p>Follow these steps for safe handling:</p>
+            <ul>
+                <li><strong>Step 1:</strong> Approach slowly from the front so they can see you. Speak softly.</li>
+                <li><strong>Step 2:</strong> Pet them gently first to ensure they're comfortable.</li>
+                <li><strong>Step 3:</strong> Place one hand under their chest, behind their front legs.</li>
+                <li><strong>Step 4:</strong> Place your other hand under their hindquarters to support their back legs.</li>
+                <li><strong>Step 5:</strong> Lift smoothly and bring them close to your chest immediately.</li>
+                <li><strong>Step 6:</strong> Keep their head higher than their rear to prevent struggling.</li>
+            </ul>
+
+            <h3>Holding Your Rabbit</h3>
+            <p>Once you've picked up your rabbit:</p>
+            <ul>
+                <li>Hold them securely against your body so they feel supported</li>
+                <li>Keep one hand under their bottom at all times</li>
+                <li>Use your other arm to gently secure their upper body</li>
+                <li>Stay calm and breathe slowly - rabbits can sense your energy</li>
+                <li>If they start struggling, sit down before putting them down to prevent injury from jumping</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>Building Trust:</strong>
+                <p>Start with short handling sessions (1-2 minutes) and gradually increase time. Always end on a positive note with a treat. Some rabbits prefer floor-level interaction over being picked up.</p>
+            </div>
+
+            <h3>Floor-Level Bonding</h3>
+            <p>Many rabbits are happiest interacting at ground level:</p>
+            <ul>
+                <li>Sit or lie on the floor in their space</li>
+                <li>Let them come to you on their own terms</li>
+                <li>Offer treats from your hand</li>
+                <li>Gently pet their forehead and cheeks (most rabbits love this)</li>
+                <li>Avoid touching their belly or rear unless they're very comfortable with you</li>
+            </ul>
+
+            <h3>Signs of Stress</h3>
+            <p>Put your rabbit down immediately if you notice:</p>
+            <ul>
+                <li>Heavy breathing or panting</li>
+                <li>Struggling or kicking hard</li>
+                <li>Freezing completely (playing dead)</li>
+                <li>Eyes bulging or showing excessive white</li>
+                <li>Trying to bite or scratch</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="bedding">
+        <div class="container">
+            <h2>Bedding & Habitat Setup</h2>
+
+            <p>Creating a comfortable, safe living space is crucial for your rabbit's health and happiness. The right bedding and habitat setup will keep your bunny cozy while making cleanup easier for you.</p>
+
+            <h3>Housing Requirements</h3>
+            <p>Your rabbit's home should provide plenty of space to move:</p>
+            <ul>
+                <li><strong>Minimum size:</strong> 12 square feet for smaller rabbits, 24+ square feet for larger breeds</li>
+                <li><strong>Height:</strong> Tall enough for your rabbit to stand on hind legs without touching the top</li>
+                <li><strong>Exercise space:</strong> A minimum of 32 square feet for daily exercise (can be outside the cage)</li>
+                <li><strong>Multiple levels:</strong> Rabbits enjoy platforms and ramps for climbing</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>Best Practice:</strong>
+                <p>Free-roaming or partially free-roaming setups are ideal! Many rabbit owners use a large exercise pen or dedicate a rabbit-proofed room where their bunny can hop freely.</p>
+            </div>
+
+            <h3>Safe Bedding Options</h3>
+            <p>Choose bedding that's safe, absorbent, and comfortable:</p>
+            <ul>
+                <li><strong>Paper-based bedding:</strong> Highly absorbent, dust-free, and safe if ingested. Great option for most rabbits.</li>
+                <li><strong>Aspen shavings:</strong> Natural, affordable, and relatively dust-free. Avoid cedar and pine as they contain harmful oils.</li>
+                <li><strong>Fleece liners:</strong> Reusable and soft, but requires frequent washing. Use absorbent pads underneath.</li>
+                <li><strong>Straw or hay:</strong> Natural and comfortable, but less absorbent. Best used as supplemental bedding.</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>Avoid These:</strong>
+                <p>Never use cedar or pine shavings (aromatic woods), corn cob bedding (causes blockages), clay cat litter (toxic if ingested), or clumping cat litter.</p>
+            </div>
+
+            <h3>Litter Box Training</h3>
+            <p>Most rabbits naturally use one corner as a bathroom:</p>
+            <ul>
+                <li>Place a litter box in their preferred corner</li>
+                <li>Use paper-based litter or wood pellets (not clumping cat litter)</li>
+                <li>Add a handful of hay in the box - rabbits often eat while using the bathroom</li>
+                <li>Clean daily, completely change litter 2-3 times per week</li>
+                <li>Use multiple boxes for larger spaces</li>
+            </ul>
+
+            <h3>Essential Habitat Features</h3>
+            <p>Create an enriching environment with these elements:</p>
+            <ul>
+                <li><strong>Hiding spots:</strong> Cardboard boxes, tunnels, or wooden hideaways for security</li>
+                <li><strong>Hay rack:</strong> Keeps hay clean and accessible</li>
+                <li><strong>Water source:</strong> Heavy ceramic bowl or water bottle</li>
+                <li><strong>Food bowls:</strong> Heavy ceramic to prevent tipping</li>
+                <li><strong>Toys:</strong> Cardboard tubes, willow balls, wooden blocks for chewing</li>
+                <li><strong>Digging box:</strong> Shallow box with shredded paper or child-safe sand</li>
+            </ul>
+
+            <h3>Cleaning Schedule</h3>
+            <p>Maintain a clean habitat for your rabbit's health:</p>
+            <ul>
+                <li><strong>Daily:</strong> Remove soiled bedding, clean litter box, spot-clean any messes</li>
+                <li><strong>Weekly:</strong> Full bedding change, wash food bowls and water containers</li>
+                <li><strong>Monthly:</strong> Deep clean entire habitat with pet-safe cleaner, wash all fabric items</li>
+                <li><strong>Quarterly:</strong> Replace worn toys and accessories</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>Temperature Considerations:</strong>
+                <p>Rabbits are comfortable between 60-70°F (15-21°C). They tolerate cold better than heat. In summer, provide frozen water bottles, ceramic tiles, or fans. Never place their habitat in direct sunlight or drafty areas.</p>
+            </div>
+
+            <h3>Rabbit-Proofing Tips</h3>
+            <p>If allowing free roam time, protect both your rabbit and your home:</p>
+            <ul>
+                <li>Cover or block electrical cords with cord protectors</li>
+                <li>Remove toxic houseplants from rabbit-accessible areas</li>
+                <li>Block access to small spaces where they could get stuck</li>
+                <li>Protect baseboards with furniture or plastic guards</li>
+                <li>Provide appropriate chew toys to redirect destructive chewing</li>
+            </ul>
+
+            
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive & VR — Joy Wood</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #fed7aa 100%);
+            min-height: 100vh;
+            opacity: 1;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        body.fade-out {
+            opacity: 0;
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo-text:hover {
+            color: #ec4899;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            color: #4b5563;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ec4899;
+        }
+
+        .nav-links a.current {
+            color: #ec4899;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        /* page header */
+        .page-header {
+            padding-top: 110px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.75rem;
+            font-weight: 600;
+            color: #e11d48;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-family: 'Poppins', sans-serif;
+            color: #4b5563;
+            font-size: 1.125rem;
+            font-weight: 300;
+        }
+
+        
+        .websites-section {
+            max-width: 1400px;
+            margin: 0 auto 5rem;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .website-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .website-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(251, 207, 232, 0.5);
+            border-radius: 0;
+            padding: 2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .website-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border-color: rgba(251, 207, 232, 0.8);
+        }
+
+        .website-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #e11d48;
+            margin-bottom: 1rem;
+        }
+
+        .website-card p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+            color: #374151;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .website-card .link-icon {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #ec4899;
+            font-weight: 500;
+        }
+
+        
+        .videos-section {
+            max-width: 1400px;
+            margin: 0 auto 5rem;
+            padding: 0 2rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .video-container {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(251, 207, 232, 0.5);
+            border-radius: 0;
+            padding: 1.5rem;
+        }
+
+        .video-container h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(251, 207, 232, 0.3);
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(252, 231, 243, 0.5) 0%, rgba(243, 232, 255, 0.5) 100%);
+            color: #9ca3af;
+            font-size: 1rem;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        
+        footer {
+            background: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid #fbcfe8;
+            padding: 3rem 0;
+            margin-top: 5rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            color: #4b5563;
+        }
+
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .website-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .website-card {
+                padding: 1.5rem;
+            }
+
+            .website-card h3 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-text">Joy Wood</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="graphics.html">Graphics</a></li>
+                <li><a href="#" class="current">Interactive</a></li>
+                <li><a href="socialmedia.html">Social Media</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <h1>Interactive & VR</h1>
+        <p>Interactive experiences, web projects, and VR.</p>
+    </header>
+
+    <!-- Website Links Section -->
+    <section class="websites-section">
+        <h2 class="section-title">Websites</h2>
+        <div class="website-grid">
+            
+            <a href="https://uncawoods-site.onrender.com/enter.html" target="_blank" rel="noopener noreferrer" class="website-card">
+                <h3>Into the Woods - NM438 Senior Capstone</h3>
+                <p>
+                    This is the first project for my Senior Capstone course.
+                </p>
+                <span class="link-icon">Visit Project →</span>
+            </a>
+
+            <a href="https://your-project-url-2.com" target="_blank" rel="noopener noreferrer" class="website-card">
+                <h3>Birdwatching - NM320 Nonlinear Final</h3>
+                <p>
+                    This visual-novel-style website tells the story of a young mute girl navigating some errands.
+                </p>
+                <span class="link-icon">Visit Project →</span>
+            </a>
+
+            <a href="https://your-project-url-3.com" target="_blank" rel="noopener noreferrer" class="website-card">
+                <h3>Typing Room - NM320 Network Final</h3>
+                <p>
+                    Typing Room is a real-time messaging space where everything you write slowly disappears.
+                </p>
+                <span class="link-icon">Visit Project →</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Game Demos Video Section -->
+    <section class="videos-section">
+        <h2 class="section-title">Game Demos | Unity Engine</h2>
+        <div class="video-grid">
+            
+            <div class="video-container">
+                <h3>Rabbit Care Simulator VR</h3>
+                <div class="video-wrapper">
+                    
+                    <div class="video-placeholder">placeholder for embed</div>
+                </div>
+            </div>
+
+            <div class="video-container">
+                <h3>Portfolio Project</h3>
+                <div class="video-wrapper">
+                    
+                    <div class="video-placeholder">placeholder for embed</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>Contact me at joywoodpm@gmail.com</p>
+    </footer>
+
+    <script>
+        // Page transition fade effect
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade in on page load
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 10);
+
+            // Fade out on navigation
+            const links = document.querySelectorAll('a[href]:not([href^="#"])');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    // Allow external links to open normally
+                    if (href && href !== '#' && !this.classList.contains('current') && !this.hasAttribute('target')) {
+                        e.preventDefault();
+                        document.body.classList.add('fade-out');
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

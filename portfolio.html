@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Website</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- STYLES -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-section">
+                <span class="logo-text">Joy Wood</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-overlay"></div>
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+        <div class="blob blob4"></div>
+
+        <div class="hero-content">
+            <!-- Logo image placeholder - replace src with your logo -->
+            <img src="images/graphics/logoedit.png" alt="Joy Wood" class="hero-logo">
+            <p class="hero-subtitle"></p>
+
+            <!-- Intro/About Section moved here -->
+            <div class="hero-intro">
+                <p>
+                    Hello! I’m Joy, a New Media student at UNC Asheville with a focus on interactive media.
+                </p>
+                <p>
+                    Here you'll find a selection of projects I’ve created during my time in school. Feel free to look around and explore my work!
+                </p>
+            </div>
+
+            <div class="arrow">
+                <svg fill="none" stroke="#e11d48" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div id="work" class="categories">
+        <h2>Showcase</h2>
+
+        <div class="category-grid">
+
+            <a href="#" class="category-card">
+                <img src="images/bg.PNG" alt="Interactive & VR">
+                <div class="overlay"></div>
+                <div class="card-content">
+                    <h3>Interactive & VR</h3>
+                    <p>Interactive projects and virtual reality experiences</p>
+                </div>
+                <div class="border-glow"></div>
+            </a>
+
+            <a href="graphics.html" class="category-card">
+                <img src="images/bg.PNG" alt="Graphics">
+                <div class="overlay"></div>
+                <div class="card-content">
+                    <h3>Graphics</h3>
+                    <p>Visual design and creative illustrations</p>
+                </div>
+                <div class="border-glow"></div>
+            </a>
+
+            <a href="#" class="category-card">
+                <img src="images/bg.PNG" alt="Social Media Work">
+                <div class="overlay"></div>
+                <div class="card-content">
+                    <h3>Social Media Work</h3>
+                    <p>Content creation and digital marketing</p>
+                </div>
+                <div class="border-glow"></div>
+            </a>
+
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p>Contact me at joywoodpm@gmail.com</p>
+    </footer>
+
+    <script>
+        // Parallax scroll effect
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            document.querySelectorAll('.blob').forEach((blob, index) => {
+                const speed = 0.2 + index * 0.05;
+                blob.style.transform = `translateY(${scrollY * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
+

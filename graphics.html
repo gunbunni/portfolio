@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphics — Joy Wood</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #fce7f3 0%, #f3e8ff 50%, #fed7aa 100%);
+            min-height: 100vh;
+            opacity: 1;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        body.fade-out {
+            opacity: 0;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f2937;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .logo-text:hover {
+            color: #ec4899;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            color: #4b5563;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ec4899;
+        }
+
+        .nav-links a.current {
+            color: #ec4899;
+            pointer-events: none;
+            cursor: default;
+        }
+
+        
+        .page-header {
+            padding-top: 110px;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.75rem;
+            font-weight: 600;
+            color: #e11d48;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-family: 'Poppins', sans-serif;
+            color: #4b5563;
+            font-size: 1.125rem;
+            font-weight: 300;
+        }
+
+        
+        .gallery {
+            max-width: 1400px;
+            margin: 2.5rem auto 6rem;
+            padding: 0 2rem;
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            align-items: stretch;
+        }
+
+        .img-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.42);
+            border: 1px solid rgba(251, 207, 232, 0.45);
+            border-radius: 0;
+            overflow: hidden;
+            min-height: 220px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            cursor: zoom-in;
+        }
+
+        .img-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .img-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            display: block;
+        }
+
+        
+        footer {
+            background: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid #fbcfe8;
+            padding: 3rem 0;
+            margin-top: 5rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 300;
+            color: #4b5563;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(0, 0, 0, 0.85);
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-figure {
+            position: relative;
+            max-width: 1200px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 0;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -18px;
+            right: -18px;
+            background: transparent;
+            color: #fff;
+            border: none;
+            font-size: 2.4rem;
+            cursor: pointer;
+            padding: 0.2rem 0.6rem;
+            line-height: 1;
+        }
+
+        .lightbox-controls {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .lb-prev,
+        .lb-next {
+            pointer-events: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            border: none;
+            font-size: 2rem;
+            padding: 0.6rem 0.9rem;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .lb-prev {
+            left: 12px;
+        }
+
+        .lb-next {
+            right: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .lightbox-close {
+                font-size: 2rem;
+            }
+
+            .lb-prev,
+            .lb-next {
+                font-size: 1.35rem;
+                padding: 0.45rem 0.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-section">
+                <a href="index.html" class="logo-text">Joy Wood</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="current">Graphics</a></li>
+                <li><a href="Interactive.html">Interactive</a></li>
+                <li><a href="socialmedia.html">Social Media</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <h1>Graphics</h1>
+        <p>A collection of my visual design, illustrations, and logo work.</p>
+    </header>
+
+    <!-- Gallery -->
+    <main>
+        <section class="gallery" aria-label="Graphics gallery">
+            <div class="img-card"><img src="images/graphics/gig posters (2)-02.png" alt="Graphic"></div>
+            <div class="img-card"><img src="images/graphics/gig posters (2)-03.png" alt="Graphic"></div>
+            <div class="img-card"><img src="images/graphics/gig posters (2)-04.png" alt="Graphic"></div>
+            <div class="img-card"><img src="images/graphics/hearts.GIF" alt="Graphic"></div>
+            <div class="img-card"><img src="images/graphics/mtoons.GIF" alt="Graphic"></div>
+            <div class="img-card"><img src="images/graphics/IMG_3124.PNG" alt="Graphic"></div>
+            <div class="img-card"><img src="images/graphics/nm HERS.png" alt="Graphic"></div>
+            <div class="img-card"><img src="images/graphics/nm101 pttr (2).png" alt="Graphic"></div>
+            <div class="img-card"><img src="images/graphics/nm TRANSMISSIONS conflict.png" alt="Graphic"></div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>Contact me at joywoodpm@gmail.com</p>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+        <div class="lightbox-figure">
+            <button class="lightbox-close" aria-label="Close (Esc)">×</button>
+            <img src="" alt="" class="lightbox-img" />
+            <div class="lightbox-controls">
+                <button class="lb-prev" aria-label="Previous image" title="Previous (←)">◀</button>
+                <button class="lb-next" aria-label="Next image" title="Next (→)">▶</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page transition fade effect
+        document.addEventListener('DOMContentLoaded', function() {
+            // Fade in on page load
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 10);
+
+            // Fade out on navigation
+            const links = document.querySelectorAll('a[href]:not([href^="#"])');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href && href !== '#' && !this.classList.contains('current')) {
+                        e.preventDefault();
+                        document.body.classList.add('fade-out');
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Lightbox functionality
+        (function () {
+            const imgCards = Array.from(document.querySelectorAll('.img-card img'));
+            const lightbox = document.getElementById('lightbox');
+            const lbImg = document.querySelector('.lightbox-img');
+            const closeBtn = document.querySelector('.lightbox-close');
+            const prevBtn = document.querySelector('.lb-prev');
+            const nextBtn = document.querySelector('.lb-next');
+
+            if (!imgCards.length) return;
+
+            let currentIndex = 0;
+
+            function openLightbox(index) {
+                currentIndex = index;
+                const src = imgCards[currentIndex].src;
+                const alt = imgCards[currentIndex].alt || '';
+                lbImg.src = src;
+                lbImg.alt = alt;
+                lightbox.classList.add('active');
+                lightbox.setAttribute('aria-hidden', 'false');
+                closeBtn.focus();
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                lightbox.setAttribute('aria-hidden', 'true');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+
+            function showPrev() {
+                currentIndex = (currentIndex - 1 + imgCards.length) % imgCards.length;
+                openLightbox(currentIndex);
+            }
+
+            function showNext() {
+                currentIndex = (currentIndex + 1) % imgCards.length;
+                openLightbox(currentIndex);
+            }
+
+            imgCards.forEach((img, i) => {
+                img.style.cursor = 'zoom-in';
+                img.addEventListener('click', (e) => {
+                    openLightbox(i);
+                });
+                img.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') openLightbox(i);
+                });
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            prevBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showPrev();
+            });
+            nextBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                showNext();
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') showPrev();
+                if (e.key === 'ArrowRight') showNext();
+            });
+        })();
+    </script>
+</body>
+</html>
+
+
